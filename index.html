@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人像摄影师作品集，专注松弛感氛围感人像，自然光外景约拍">
+<title>YUUN | 人像摄影师</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ========== Reset & Base ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#3a3a3a;background:#fafaf8;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ========== Nav ========== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,248,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.04);transition:box-shadow 0.3s}
+.nav.scrolled{box-shadow:0 1px 8px rgba(0,0,0,0.04)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:500;letter-spacing:0.05em;color:#2a2a2a}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:0.82rem;font-weight:400;color:#999;letter-spacing:0.04em;transition:color 0.25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#3a3a3a;transition:width 0.3s}
+.nav-links a:hover{color:#2a2a2a}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:#3a3a3a;transition:transform 0.25s,opacity 0.25s}
+.nav-toggle.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ========== Hero ========== */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px}
+.hero-content{max-width:640px}
+.hero-eyebrow{font-size:0.8rem;letter-spacing:0.15em;color:#aaa;text-transform:uppercase;margin-bottom:28px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem, 5vw, 3.2rem);font-weight:400;color:#2a2a2a;line-height:1.35;margin-bottom:18px;letter-spacing:0.02em}
+.hero-slogan{font-size:1rem;font-weight:300;color:#999;letter-spacing:0.06em;margin-bottom:40px}
+.hero-scroll{display:inline-block;font-size:0.78rem;color:#bbb;letter-spacing:0.08em;border-bottom:1px solid #ddd;padding-bottom:6px;transition:color 0.3s,border-color 0.3s;cursor:pointer}
+.hero-scroll:hover{color:#888;border-color:#aaa}
+
+/* ========== Section Common ========== */
+.section{padding:100px 0}
+.section-light{background:#fff}
+.section-label{font-size:0.75rem;letter-spacing:0.15em;color:#bbb;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem, 3.5vw, 2rem);font-weight:400;color:#2a2a2a;margin-bottom:14px;letter-spacing:0.02em}
+.section-desc{font-size:0.93rem;color:#aaa;font-weight:300;max-width:560px;line-height:1.9;margin-bottom:48px}
+
+/* ========== Section Divider ========== */
+.section-divider{width:40px;height:1px;background:#d5d5d0;margin:0 auto 60px}
+
+/* ========== Gallery Grid (4 columns) ========== */
+.gallery-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:10px}
+.gallery-item{cursor:pointer;position:relative;overflow:hidden;border-radius:2px;background:#eaeae6;aspect-ratio:4/5}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.35) 0%,transparent 50%);opacity:0;transition:opacity 0.35s;display:flex;align-items:flex-end;justify-content:space-between;padding:10px}
+.gallery-item:hover .gallery-item-overlay{opacity:1}
+.gallery-item-overlay .cap{color:#fff;font-size:0.72rem;font-weight:400;letter-spacing:0.03em}
+.gallery-item-overlay .tag{color:rgba(255,255,255,0.8);font-size:0.6rem;letter-spacing:0.05em;background:rgba(255,255,255,0.15);padding:2px 7px;border-radius:1px}
+
+/* Filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.filter-btn{padding:7px 18px;border:1px solid #e0e0dc;background:transparent;color:#999;font-size:0.78rem;letter-spacing:0.04em;cursor:pointer;transition:all 0.25s;font-family:inherit;border-radius:1px}
+.filter-btn:hover{border-color:#bbb;color:#666}
+.filter-btn.active{background:#3a3a3a;border-color:#3a3a3a;color:#fff}
+
+/* ========== Style Cards ========== */
+.styles-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:20px}
+.style-card{background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.04);transition:box-shadow 0.35s,transform 0.35s}
+.style-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.07);transform:translateY(-2px)}
+.style-card-img{width:100%;height:200px;object-fit:cover;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:0.8rem;letter-spacing:0.05em;overflow:hidden}
+.style-card-img img{width:100%;height:100%;object-fit:cover}
+.style-card-body{padding:22px 24px 28px}
+.style-card-body h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:#2a2a2a;margin-bottom:6px;letter-spacing:0.02em}
+.style-card-body .style-tag{display:inline-block;font-size:0.68rem;color:#aaa;letter-spacing:0.06em;margin-bottom:10px}
+.style-card-body p{font-size:0.84rem;color:#888;line-height:1.8;font-weight:300}
+
+/* ========== Process (6 steps) ========== */
+.process-list{display:grid;grid-template-columns:repeat(6, 1fr);gap:16px}
+.process-item{text-align:center;padding:28px 12px 24px;position:relative}
+.process-item + .process-item::before{content:'';position:absolute;top:42px;left:-8px;width:16px;height:1px;background:#e0e0da}
+.process-icon{width:48px;height:48px;border-radius:50%;border:1px solid #e0e0da;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.1rem;color:#bbb;transition:all 0.3s}
+.process-item:hover .process-icon{border-color:#aaa;color:#555;background:#fafaf8}
+.process-num{font-size:0.7rem;color:#ccc;letter-spacing:0.08em;margin-bottom:8px}
+.process-item h4{font-size:0.9rem;font-weight:500;color:#3a3a3a;margin-bottom:6px;letter-spacing:0.03em}
+.process-item p{font-size:0.78rem;color:#aaa;line-height:1.7;font-weight:300}
+
+/* ========== Info / FAQ ========== */
+.info-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:32px}
+.info-block{margin-bottom:36px}
+.info-block h3{font-size:1.05rem;font-weight:500;color:#3a3a3a;margin-bottom:12px;letter-spacing:0.03em;padding-left:14px;border-left:2px solid #d5d5d0}
+.info-block p,.info-block li{font-size:0.9rem;color:#888;line-height:2;font-weight:300}
+.info-block ul{padding-left:8px}
+.info-block li::before{content:'— ';color:#ccc}
+
+.faq-item{border-bottom:1px solid #eee;padding:18px 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-size:0.95rem;font-weight:400;color:#3a3a3a;letter-spacing:0.03em}
+.faq-q::after{content:'+';font-size:1.2rem;color:#bbb;transition:transform 0.3s}
+.faq-item.open .faq-q::after{content:'−';color:#3a3a3a}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s;font-size:0.88rem;color:#999;line-height:1.9;font-weight:300}
+.faq-item.open .faq-a{max-height:400px;padding-top:12px}
+
+/* ========== WeChat Block ========== */
+.wechat-block{display:flex;align-items:center;justify-content:center;gap:40px;padding:40px;background:#fff;border-radius:2px;box-shadow:0 2px 16px rgba(0,0,0,0.04);max-width:560px;margin:0 auto}
+.wechat-qr{width:140px;height:140px;border-radius:2px;overflow:hidden;flex-shrink:0}
+.wechat-qr img{width:100%;height:100%;object-fit:contain}
+.wechat-info h4{font-size:1rem;font-weight:500;color:#3a3a3a;margin-bottom:8px;letter-spacing:0.03em}
+.wechat-info p{font-size:0.85rem;color:#999;line-height:1.8;font-weight:300}
+.wechat-id{display:inline-block;margin-top:8px;padding:4px 16px;background:#f8f8f6;font-size:0.9rem;color:#666;letter-spacing:0.04em}
+
+/* ========== Footer ========== */
+.footer{border-top:1px solid #eee;padding:48px 0 32px;text-align:center}
+.footer-social{display:flex;justify-content:center;gap:32px;margin-bottom:24px}
+.footer-social a{font-size:0.85rem;color:#bbb;letter-spacing:0.04em;transition:color 0.25s}
+.footer-social a:hover{color:#555}
+.footer-copy{font-size:0.75rem;color:#ccc;letter-spacing:0.05em}
+
+/* ========== CTA ========== */
+.cta{text-align:center;padding:80px 24px;background:#f4f4f0}
+.cta h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:#2a2a2a;margin-bottom:12px;letter-spacing:0.03em}
+.cta p{font-size:0.9rem;color:#aaa;font-weight:300;margin-bottom:24px}
+.cta-btn{display:inline-block;padding:12px 40px;border:1px solid #bbb;color:#666;font-size:0.85rem;letter-spacing:0.06em;transition:all 0.3s;cursor:pointer;background:transparent}
+.cta-btn:hover{background:#2a2a2a;border-color:#2a2a2a;color:#fff}
+
+/* ========== Responsive ========== */
+@media (max-width: 900px) {
+  .gallery-grid{grid-template-columns:repeat(3, 1fr);gap:8px}
+  .styles-grid{grid-template-columns:repeat(2, 1fr)}
+  .process-list{grid-template-columns:repeat(3, 1fr)}
+  .process-item + .process-item::before{display:none}
+  .info-grid{grid-template-columns:1fr}
+}
+@media (max-width: 768px) {
+  .nav-links{position:fixed;top:60px;left:0;right:0;background:rgba(250,250,248,0.97);backdrop-filter:blur(12px);flex-direction:column;gap:0;text-align:center;max-height:0;overflow:hidden;transition:max-height 0.4s ease;border-bottom:1px solid rgba(0,0,0,0.04)}
+  .nav-links.active{max-height:480px}
+  .nav-links a{padding:16px 0;font-size:0.9rem;border-bottom:1px solid rgba(0,0,0,0.03)}
+  .nav-toggle{display:flex}
+  .gallery-grid{grid-template-columns:repeat(3, 1fr);gap:6px}
+  .styles-grid{grid-template-columns:repeat(2, 1fr);gap:14px}
+  .process-list{grid-template-columns:repeat(3, 1fr);gap:8px}
+  .process-item{padding:16px 6px 12px}
+  .process-icon{width:38px;height:38px;font-size:0.9rem;margin-bottom:10px}
+  .section{padding:64px 0}
+  .hero{min-height:90vh}
+  .wechat-block{flex-direction:column;gap:20px;text-align:center}
+}
+@media (max-width: 480px) {
+  .gallery-grid{grid-template-columns:repeat(2, 1fr);gap:4px}
+  .styles-grid{grid-template-columns:1fr}
+  .process-list{grid-template-columns:repeat(3, 1fr)}
+  .process-item h4{font-size:0.78rem}
+  .process-item p{font-size:0.7rem}
+  .filter-bar{gap:5px}
+  .filter-btn{padding:5px 11px;font-size:0.7rem}
+  .lightbox-prev{left:8px}
+  .lightbox-next{right:8px}
+  .lightbox-prev,.lightbox-next{font-size:1.5rem;padding:8px}
+}
+
+/* ========== Landscape Grid ========== */
+.landscape-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:10px}
+.landscape-item{cursor:pointer;position:relative;border-radius:2px}
+.landscape-item-img{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#eaeae6;position:relative}
+.landscape-item-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.landscape-item:hover .landscape-item-img img{transform:scale(1.04)}
+.landscape-item:hover .landscape-item-img::after{opacity:1}
+.landscape-item-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.28) 0%,transparent 50%);opacity:0;transition:opacity 0.35s;border-radius:2px;pointer-events:none}
+.landscape-caption{margin-top:8px;font-size:0.72rem;color:#aaa;letter-spacing:0.03em;text-align:center;line-height:1.6;font-weight:300;padding:0 2px}
+.landscape-caption .loc{color:#bbb;font-size:0.68rem}
+
+.landscape-filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.landscape-filter-btn{padding:7px 18px;border:1px solid #e0e0dc;background:transparent;color:#999;font-size:0.78rem;letter-spacing:0.04em;cursor:pointer;transition:all 0.2s;font-family:inherit;border-radius:1px}
+.landscape-filter-btn:hover{border-color:#bbb;color:#666}
+.landscape-filter-btn.active{background:#3a3a3a;border-color:#3a3a3a;color:#fff}
+
+.landscape-divider{width:40px;height:1px;background:#d5d5d0;margin:0 auto 64px}
+
+@media (max-width: 900px) {
+  .landscape-grid{grid-template-columns:repeat(3, 1fr);gap:8px}
+}
+@media (max-width: 768px) {
+  .landscape-grid{grid-template-columns:repeat(3, 1fr);gap:6px}
+}
+@media (max-width: 480px) {
+  .landscape-grid{grid-template-columns:repeat(2, 1fr);gap:4px}
+  .landscape-filter-btn{padding:5px 11px;font-size:0.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== Nav ==================== -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">YUUN</a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">首页</a>
+      <a href="#gallery">作品</a>
+      <a href="#styles">拍摄风格</a>
+      <a href="#process">约拍流程</a>
+      <a href="#info">约拍须知</a>
+      <a href="#faq">FAQ</a>
+      <a href="#landscape">风光作品</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Portrait Photographer</p>
+    <h1>在自然光里<br>记录你刚好最好的样子</h1>
+    <p class="hero-slogan">专注松弛感氛围感人像&ensp;·&ensp;全国接单</p>
+    <a href="#gallery" class="hero-scroll">浏览作品 ↓</a>
+  </div>
+</section>
+
+<!-- ==================== Gallery ==================== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">作品展示</h2>
+    <p class="section-desc">自然光 · 外景 · 真实情绪捕捉 · 每组都是量身定制</p>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="花墙光影">花墙光影</button>
+      <button class="filter-btn" data-filter="春日花语">春日花语</button>
+      <button class="filter-btn" data-filter="城市街拍">城市街拍</button>
+      <button class="filter-btn" data-filter="校园青春">校园青春</button>
+      <button class="filter-btn" data-filter="毕业季">毕业季</button>
+      <button class="filter-btn" data-filter="二次元">二次元</button>
+      <button class="filter-btn" data-filter="情绪氛围">情绪氛围</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"><!-- JS 注入 --></div>
+  </div>
+</section>
+
+<!-- ==================== Styles ==================== -->
+<section class="section" id="styles">
+  <div class="container">
+    <p class="section-label">Shooting Styles</p>
+    <h2 class="section-title">拍摄风格</h2>
+    <p class="section-desc">七种主打风格覆盖不同场景与情绪。不套模版，每组拍摄方案单独策划。</p>
+
+    <div class="styles-grid">
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/山茶花墙/DSC00424.JPG" alt="花墙光影" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">花墙 · 春日 · 户外自然光</span>
+          <h3>花墙光影人像</h3>
+          <p>以花墙、植物、庭院为背景的自然光人像。山茶花墙前逆光发丝、春日花丛间侧身回眸——不需要刻意摆姿势，花与光影会帮你完成画面。色调清透干净，适合喜欢温柔明媚风格的女生。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/城市街拍/DSC02568.JPG" alt="城市街拍" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">老街 · 咖啡馆 · 城市角落</span>
+          <h3>松弛城市街拍</h3>
+          <p>不穿礼服，不凹造型。老街区的烟火气和新潮小店交织，逛街边走边拍。像朋友随手按下的快门——街角喝咖啡的间隙、老巷转角的光影、傍晚街灯亮起前的蓝调时刻。记录城市温度和你最放松的样子。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/校园清纯/DSC03267.JPG" alt="校园清纯" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">教室 · 林荫道 · 操场 · 图书馆</span>
+          <h3>校园青春人像</h3>
+          <p>教室窗边翻书的手、林荫道树影下走过的背影、操场跑道上的回眸——像青春电影里截出来的一帧。白衬衫、帆布鞋、干净的素颜感妆容。不需要表演青春，你站在校园里，本身就是故事。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/校园毕业照/DSC03485.jpg" alt="毕业季" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">学士服 · 毕业花束 · 校园纪念</span>
+          <h3>校园毕业季</h3>
+          <p>大学生涯的最后一次快门。学士服、毕业花束、和住了四年的宿舍楼、走了无数遍的主干道。不拍千篇一律的集体合影——拍属于你自己的毕业纪念，多年后翻出来还能闻到那年夏天的味道。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/校园胶片/57d3c844a2617403f029629a2132f3.JPG" alt="胶片感" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">胶片调色 · 日常感 · 生活质</span>
+          <h3>胶片感日常写真</h3>
+          <p>模仿胶片色调的数码拍摄，保留一点点颗粒感和暖调偏色。适合喜欢复古质感的女生——照片像放进旧相册里很久，但拿出来依然心动的感觉。不挑场地，公园、民宿、书店、街头，日常场景也可以很耐看。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="作品展示/二次元/像素蛋糕破次元计划9.JPG" alt="二次元" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">Cosplay · 动漫风 · 创意人像</span>
+          <h3>二次元 / 动漫风人像</h3>
+          <p>打破次元壁的人像创作。Cosplay角色还原与再创作并重，在实景中寻找二次元的质感。不是简单记录一套衣服，而是把角色放进真实的光影和场景里——让画面既有二次元的辨识度，又有人像摄影的审美表达。</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="style-card-img"><img src="情绪氛围/671.JPG" alt="情绪氛围" loading="lazy"></div>
+        <div class="style-card-body">
+          <span class="style-tag">光影 · 情绪 · 氛围感</span>
+          <h3>情绪氛围感人像</h3>
+          <p>不追求甜美，不刻意微笑。用光线写情绪，用色彩说故事——逆光里的孤独、阴影里的沉静、暖调里的温柔。每一帧都像电影定格，适合想要表达更丰富内心世界的你。不是记录你做了什么，而是记录你当时的感受。</p>
+        </div>
+      </div>
+
+      <div class="style-card" style="display:flex;align-items:center;justify-content:center;min-height:200px;background:#fafaf8;border:1px dashed #e0e0dc;box-shadow:none;cursor:default">
+        <div class="style-card-body" style="text-align:center;padding:40px 24px">
+          <span class="style-tag">More Coming Soon</span>
+          <h3 style="color:#bbb;">更多风格即将上线</h3>
+          <p style="color:#ccc;font-size:0.8rem;margin-top:6px">Stay tuned — 新的拍摄主题正在筹备中，敬请期待。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Process ==================== -->
+<section class="section section-light" id="process">
+  <div class="container">
+    <p class="section-label">Process</p>
+    <h2 class="section-title">约拍流程</h2>
+    <p class="section-desc">清晰、透明、专业——每一步都让你安心。</p>
+
+    <div class="process-list">
+      <div class="process-item">
+        <div class="process-icon">💬</div>
+        <div class="process-num">STEP 01</div>
+        <h4>咨询沟通</h4>
+        <p>私信告诉我你想拍的风格、日期和所在城市。我会了解你的喜好、期待和顾虑，推荐最适合你的拍摄方案。</p>
+      </div>
+      <div class="process-item">
+        <div class="process-icon">🎯</div>
+        <div class="process-num">STEP 02</div>
+        <h4>风格定档</h4>
+        <p>根据你的气质和需求，确定拍摄风格、场地类型、整体调性。发你参考样片确认方向，确保我们想要的是同一张照片。</p>
+      </div>
+      <div class="process-item">
+        <div class="process-icon">📋</div>
+        <div class="process-num">STEP 03</div>
+        <h4>确认细节</h4>
+        <p>敲定服装搭配、妆容方向、拍摄时段和具体场地。我会提前一天踩点确认光位，你只需要准备好心情。</p>
+      </div>
+      <div class="process-item">
+        <div class="process-icon">📷</div>
+        <div class="process-num">STEP 04</div>
+        <h4>现场拍摄</h4>
+        <p>约 2 小时自然光拍摄。全程动态引导，不摆拍不僵笑。前 20 分钟是热身时间，帮你慢慢进入最放松的状态。</p>
+      </div>
+      <div class="process-item">
+        <div class="process-icon">✨</div>
+        <div class="process-num">STEP 05</div>
+        <h4>选片修图</h4>
+        <p>拍摄当晚我完成初筛，标记优质底片。你从精选底片中挑选最心仪的画面，我逐张精修——调色统一、皮肤干净、不过度修饰。</p>
+      </div>
+      <div class="process-item">
+        <div class="process-icon">📦</div>
+        <div class="process-num">STEP 06</div>
+        <h4>交付成片</h4>
+        <p>约 7-10 个工作日交付全部精修成片。交付后如有不满意的地方可免费重修一次。RAW 底片备份保留三个月，随时可找回。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Info ==================== -->
+<section class="section" id="info">
+  <div class="container">
+    <p class="section-label">Notes</p>
+    <h2 class="section-title">互勉 & 客片须知</h2>
+
+    <div class="info-grid">
+      <div>
+        <div class="info-block">
+          <h3>互勉创作规则</h3>
+          <ul>
+            <li>互勉仅用于创作样片与自媒体展示，非商业用途</li>
+            <li>摄影师确定风格、场地、服装方向，模特配合执行</li>
+            <li>拍摄时长约 1.5 - 2 小时，底片约 300 张，精修 20 - 30 张</li>
+            <li>双方均可在社交媒体发布成片，需标注对方账号</li>
+            <li>互勉名额有限，以沟通契合度与风格匹配优先</li>
+            <li>当前开放互勉城市请私信咨询</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>版权说明</h3>
+          <ul>
+            <li>摄影师保留作品著作权，可用于自媒体、作品集展示</li>
+            <li>模特获得精修成片使用权，可在个人平台发布（需标注摄影师）</li>
+            <li>成片不可转售、不可用于商业广告、不可提交摄影比赛</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="info-block">
+          <h3>模特要求</h3>
+          <ul>
+            <li>无拍摄经验亦可——擅长素人引导，动态抓拍不要求会摆 pose</li>
+            <li>服装以素色浅色为主，优先你衣柜里已有的衣服</li>
+            <li>拍摄当天洗头保持发根蓬松，妆面清透自然即可</li>
+            <li>不接过度美颜需求——后期保留皮肤质感与个人辨识度</li>
+            <li>有特殊拍摄想法欢迎沟通定制方案</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>客片收费参考</h3>
+          <ul>
+            <li>个人写真：¥199 / 组（约 2 小时，精修 10 张）</li>
+            <li>情侣 / 闺蜜：¥299 / 组（约 2.5 小时，精修 20 张）</li>
+            <li>毕业季跟拍：¥259 / 组（约 2 小时，精修 15 张）</li>
+            <li>Cosplay / 主题创作：¥199 / 组（视复杂度定价）</li>
+            <li>异地拍摄需协商差旅，无隐形消费</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- WeChat -->
+    <div style="text-align:center;margin-top:48px;">
+      <p class="section-label" style="text-align:center;">Contact</p>
+      <h2 class="section-title" style="margin-bottom:8px;">预约 & 咨询</h2>
+      <p class="section-desc" style="margin-left:auto;margin-right:auto;">扫码添加微信，备注「约拍」</p>
+      <div class="wechat-block">
+        <div class="wechat-qr">
+          <img src="qrcode.jpg" alt="微信二维码">
+        </div>
+        <div class="wechat-info">
+          <h4>微信联系</h4>
+          <p>添加请备注「约拍」<br>沟通风格、档期与报价</p>
+          <span class="wechat-id">WeChat: A2686W</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section section-light" id="faq">
+  <div class="container">
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title">常见问题</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">我没有拍摄经验，会不会很尴尬？</div>
+        <div class="faq-a">完全不会。我的拍摄方式以动态抓拍为主，不需要你会摆 pose。前 20 分钟是热身时间，带你散步、聊天、适应镜头，不要求任何出片。全程用行为引导替代姿势指令——让你走两步、回头看、整理头发，在这些自然动作中抓住最好看的一瞬。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">拍摄风格怎么选？哪种适合我？</div>
+        <div class="faq-a">私信沟通时我会根据你的日常穿搭、性格气质、喜欢的色调来推荐。简单来说——喜欢温柔浪漫的选花墙光影或春日花语，喜欢随性自然的选城市街拍，想记录学生时代的选校园青春或毕业季，喜欢复古质感的选胶片感日常，有 Cosplay 需求的选二次元创作，想要更丰富情绪表达的选情绪氛围。拿不准的话，发几张你喜欢的照片给我，我帮你判断。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">我所在的城市可以约拍吗？</div>
+        <div class="faq-a">我在多个城市有定期拍摄排期，欢迎私信了解近期的出行计划——也许刚好在你的城市。异地约拍请至少提前两周沟通，双方协商档期和差旅安排。部分主题（如花墙、校园）需要在特定场地完成，我会提前和你确认地点是否可行。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">精修多久能收到？可以重修吗？</div>
+        <div class="faq-a">约 7-10 个工作日交付全部精修成片。交付后如有不满意可免费重修一次。修图风格以清透干净为主——不过度磨皮、不液化失真、不套浓重滤镜，保留你的个人辨识度。每组的色调方向在修图前会与你确认样张。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">天气不好怎么办？阴天能拍吗？</div>
+        <div class="faq-a">多云和薄云天气其实最适合人像——云层是天然柔光箱，光线均匀柔和，皮肤质感比大晴天还好。如遇大雨或极端天气，提前协商免费改期。室外拍摄以安全和舒适为前提，绝不勉强。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">需要自己准备服装和妆造吗？</div>
+        <div class="faq-a">服装用自己的衣服即可——我会根据拍摄风格给你详细的穿搭建议（颜色、面料、款式），优先你衣柜里已有的，通常不需要额外购买。妆容建议也会提前发你，日常清透妆就够，不需要找专业化妆师，除非特殊主题需要。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 风光纪实 Landscape ==================== -->
+<section class="section" id="landscape">
+  <div class="container">
+    <div class="landscape-divider"></div>
+    <p class="section-label">Landscape & Documentary</p>
+    <h2 class="section-title">风光纪实｜个人审美作品</h2>
+    <p class="section-desc">本板块属于个人爱好创作，不承接风光类商业拍摄。足迹遍布多座城市，记录各地独有的落日、云层、山野与城市肌理，以此表达对光影的理解。</p>
+
+    <div class="landscape-filter-bar" id="landscapeFilterBar">
+      <button class="landscape-filter-btn active" data-city="all">全部</button>
+      <button class="landscape-filter-btn" data-city="北京">北京</button>
+      <button class="landscape-filter-btn" data-city="济南">济南</button>
+      <button class="landscape-filter-btn" data-city="烟台">烟台</button>
+      <button class="landscape-filter-btn" data-city="太原">太原</button>
+      <button class="landscape-filter-btn" data-city="晋中">晋中</button>
+    </div>
+
+    <div class="landscape-grid" id="landscapeGrid"><!-- JS 注入 --></div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta">
+  <h2>让照片成为你最自在的样子</h2>
+  <p>自然光外景 · 松弛感氛围人像 · 全国接单</p>
+  <a href="#info" class="cta-btn">预约拍摄</a>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-social">
+      <a href="https://www.xiaohongshu.com" target="_blank" rel="noopener">小红书</a>
+      <a href="https://weixin.qq.com" target="_blank" rel="noopener">微信</a>
+      <a href="https://weibo.com" target="_blank" rel="noopener">微博</a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2026 YUUN Photography · 松弛感氛围人像</p>
+  </div>
+</footer>
+
+<!-- ==================== Lightbox ==================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev">‹</button>
+  <button class="lightbox-next" id="lightboxNext">›</button>
+  <img src="" alt="" id="lightboxImg">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ==================== JS ==================== -->
+<script>
+(function(){
+  'use strict';
+
+  var BASE = '作品展示/';
+  var ALL_BASE = '全部/';
+  var MOOD_BASE = '情绪氛围/';
+
+  /* ---- 全部页面精选 (Desktop/全部/) ---- */
+  var allPhotos = [
+    {src:ALL_BASE+'36dae347ac812badc77f6e2edfcbda13.JPG',cap:'春日花语 · 树下柔光',style:'春日花语'},
+    {src:ALL_BASE+'DSC02544.JPG',cap:'街拍 · 城市漫步',style:'城市街拍'},
+    {src:ALL_BASE+'DSC03267.JPG',cap:'校园 · 树影午后',style:'校园青春'},
+    {src:ALL_BASE+'DSC03398.JPG',cap:'校园JK · 教学楼转角',style:'校园青春'},
+    {src:ALL_BASE+'DSC03485.jpg',cap:'毕业季 · 学士服',style:'毕业季'},
+    {src:ALL_BASE+'fed36b50062fc862f39ec9f67f77ad.JPG',cap:'胶片感 · 生活碎片',style:'校园青春'},
+    {src:ALL_BASE+'像素蛋糕破次元计划9.JPG',cap:'二次元 · 角色创作',style:'二次元'},
+    {src:ALL_BASE+'123.JPG',cap:'情绪氛围 · 光影情绪',style:'情绪氛围'},
+  ];
+
+  /* ---- 全量分类照片 (Desktop/作品展示/) ---- */
+  var categoryPhotos = [
+    /* 花墙光影 - 山茶花墙 (10张) */
+    {src:BASE+'山茶花墙/DSC00286.JPG',cap:'山茶花墙 · 逆光回眸',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00338.JPG',cap:'山茶花墙 · 侧身半身',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00339.JPG',cap:'山茶花墙 · 花间站立',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00355.JPG',cap:'山茶花墙 · 回眸一笑',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00363.JPG',cap:'山茶花墙 · 低眉侧影',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00376.JPG',cap:'山茶花墙 · 花前坐姿',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00387.JPG',cap:'山茶花墙 · 逆光氛围',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00393.JPG',cap:'山茶花墙 · 侧颜特写',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00396.JPG',cap:'山茶花墙 · 花影交错',style:'花墙光影'},
+    {src:BASE+'山茶花墙/DSC00424.JPG',cap:'山茶花墙 · 花间光影',style:'花墙光影'},
+    /* 春日花语 (9张) */
+    {src:BASE+'春日花语/36dae347ac812badc77f6e2edfcbda13.JPG',cap:'春日花语 · 树下柔光',style:'春日花语'},
+    {src:BASE+'春日花语/5704d6d0b9f4639b9731c33f593693ed.JPG',cap:'春日花语 · 花丛半身',style:'春日花语'},
+    {src:BASE+'春日花语/66653e478394b8bafb7344f8c6acdc89.JPG',cap:'春日花语 · 侧光特写',style:'春日花语'},
+    {src:BASE+'春日花语/94f2a32193170093ce29350e5b5a63fb.JPG',cap:'春日花语 · 回眸抓拍',style:'春日花语'},
+    {src:BASE+'春日花语/b89f430210a21117aca2232674d04323.JPG',cap:'春日花语 · 花丛侧影',style:'春日花语'},
+    {src:BASE+'春日花语/bdaa0672a6ad7dae519770394a9b59e6.JPG',cap:'春日花语 · 低眉赏花',style:'春日花语'},
+    {src:BASE+'春日花语/c50cf446eb83f9dba464125f1b6e31f8.JPG',cap:'春日花语 · 逆光氛围',style:'春日花语'},
+    {src:BASE+'春日花语/d6e4c00c610d7dfc0c7b521318107d55.JPG',cap:'春日花语 · 树下侧身',style:'春日花语'},
+    {src:BASE+'春日花语/ebf02f42c05f73d83caa3a7823cd8f6a.JPG',cap:'春日花语 · 花间逆光',style:'春日花语'},
+    /* 城市街拍 (9张) */
+    {src:BASE+'城市街拍/DSC02494.JPG',cap:'街拍 · 城市漫步',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02531.JPG',cap:'街拍 · 街角驻足',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02538.JPG',cap:'街拍 · 街角光影',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02544.JPG',cap:'街拍 · 过马路抓拍',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02548.JPG',cap:'街拍 · 咖啡店门口',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02557.JPG',cap:'街拍 · 傍晚街灯',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02560.JPG',cap:'街拍 · 老巷转角',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02564.JPG',cap:'街拍 · 橱窗倒影',style:'城市街拍'},
+    {src:BASE+'城市街拍/DSC02568.JPG',cap:'街拍 · 傍晚蓝调',style:'城市街拍'},
+    /* 校园青春 - 校园清纯 (7张) */
+    {src:BASE+'校园清纯/DSC03185.JPG',cap:'校园 · 教室窗边',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03214.JPG',cap:'校园 · 走廊光影',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03216.JPG',cap:'校园 · 课桌一角',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03249.JPG',cap:'校园 · 林荫道漫步',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03254.JPG',cap:'校园 · 操场看台',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03255.JPG',cap:'校园 · 图书馆',style:'校园青春'},
+    {src:BASE+'校园清纯/DSC03267.JPG',cap:'校园 · 树影午后',style:'校园青春'},
+    /* 校园青春 - 校园jk (9张) */
+    {src:BASE+'校园jk/DSC03372.JPG',cap:'校园JK · 操场斜阳',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03374.JPG',cap:'校园JK · 跑道背影',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03385.JPG',cap:'校园JK · 网球场边',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03394.JPG',cap:'校园JK · 教室窗台',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03397.JPG',cap:'校园JK · 走廊逆光',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03398.JPG',cap:'校园JK · 教学楼转角',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03401.JPG',cap:'校园JK · 林荫道回眸',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03406.JPG',cap:'校园JK · 楼梯间',style:'校园青春'},
+    {src:BASE+'校园jk/DSC03407.JPG',cap:'校园JK · 校门口',style:'校园青春'},
+    /* 校园青春 - 校园胶片 (10张, 跳过HEIC) */
+    {src:BASE+'校园胶片/24a0ebbec30198a1c632c598e4f965.JPG',cap:'胶片感 · 逆光日常',style:'校园青春'},
+    {src:BASE+'校园胶片/4b7f141c4893cce8e27382668d0a6f.JPG',cap:'胶片感 · 树荫光斑',style:'校园青春'},
+    {src:BASE+'校园胶片/57d3c844a2617403f029629a2132f3.JPG',cap:'胶片感 · 午后柔光',style:'校园青春'},
+    {src:BASE+'校园胶片/5c7505519deb902ce4f58d0f498340.JPG',cap:'胶片感 · 侧脸特写',style:'校园青春'},
+    {src:BASE+'校园胶片/7115ab8d4dc1ae5f164f71e635f610.JPG',cap:'胶片感 · 教室走廊',style:'校园青春'},
+    {src:BASE+'校园胶片/7d87a2fa5c3035378642c385670e7c.JPG',cap:'胶片感 · 操场看台',style:'校园青春'},
+    {src:BASE+'校园胶片/8ca05db581bb30eb18d36930ed3250.JPG',cap:'胶片感 · 楼梯转角',style:'校园青春'},
+    {src:BASE+'校园胶片/98b2ae43c200fc3fb41e9d286eb3ab.JPG',cap:'胶片感 · 林荫道',style:'校园青春'},
+    {src:BASE+'校园胶片/ada945a5e5136e14702a8587afb426.JPG',cap:'胶片感 · 课桌午后',style:'校园青春'},
+    {src:BASE+'校园胶片/fed36b50062fc862f39ec9f67f77ad.JPG',cap:'胶片感 · 生活碎片',style:'校园青春'},
+    /* 毕业季 (12张) */
+    {src:BASE+'校园毕业照/DSC03440.jpg',cap:'毕业季 · 学士服',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC03485.jpg',cap:'毕业季 · 抛学士帽',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC03568.jpg',cap:'毕业季 · 操场留念',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04157.jpg',cap:'毕业季 · 花束合影',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04256.jpg',cap:'毕业季 · 图书馆前',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04342-04d80032fd6d.jpg',cap:'毕业季 · 好友合影',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04342.jpg',cap:'毕业季 · 校门口',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04387.jpg',cap:'毕业季 · 林荫道',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04709.JPG',cap:'毕业季 · 教学楼前',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04725.JPG',cap:'毕业季 · 教室留念',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04831.JPG',cap:'毕业季 · 走廊光影',style:'毕业季'},
+    {src:BASE+'校园毕业照/DSC04855.JPG',cap:'毕业季 · 毕业快乐',style:'毕业季'},
+    /* 二次元 (9张) */
+    {src:BASE+'二次元/58673040a243030217d90ed9888da21e.PNG',cap:'二次元 · 次元光影',style:'二次元'},
+    {src:BASE+'二次元/B0183995-554F-40CA-AD3B-6F5A2878FCF0.jpg',cap:'二次元 · 角色特写',style:'二次元'},
+    {src:BASE+'二次元/像素蛋糕破次元计划3-2.JPEG',cap:'二次元 · 场景还原',style:'二次元'},
+    {src:BASE+'二次元/像素蛋糕破次元计划8.JPG',cap:'二次元 · 创意构图',style:'二次元'},
+    {src:BASE+'二次元/像素蛋糕破次元计划9.JPG',cap:'二次元 · 角色创作',style:'二次元'},
+    {src:BASE+'二次元/截屏2026-02-24 下午10.19.45.PNG',cap:'二次元 · 作品展示1',style:'二次元'},
+    {src:BASE+'二次元/截屏2026-02-24 下午10.46.08.PNG',cap:'二次元 · 作品展示2',style:'二次元'},
+    {src:BASE+'二次元/截屏2026-02-24 下午10.48.42.PNG',cap:'二次元 · 作品展示3',style:'二次元'},
+    {src:BASE+'二次元/截屏2026-02-24 下午11.04.54.PNG',cap:'二次元 · 作品展示4',style:'二次元'},
+    /* 情绪氛围 (11张) */
+    {src:MOOD_BASE+'641.JPG',cap:'情绪氛围 · 光影交织',style:'情绪氛围'},
+    {src:MOOD_BASE+'653.JPG',cap:'情绪氛围 · 静谧时刻',style:'情绪氛围'},
+    {src:MOOD_BASE+'671.JPG',cap:'情绪氛围 · 柔光情绪',style:'情绪氛围'},
+    {src:MOOD_BASE+'672.JPG',cap:'情绪氛围 · 逆光叙事',style:'情绪氛围'},
+    {src:MOOD_BASE+'677.JPG',cap:'情绪氛围 · 暗调独白',style:'情绪氛围'},
+    {src:MOOD_BASE+'680.JPG',cap:'情绪氛围 · 温暖余晖',style:'情绪氛围'},
+    {src:MOOD_BASE+'704.JPG',cap:'情绪氛围 · 光影切片',style:'情绪氛围'},
+    {src:MOOD_BASE+'705.JPG',cap:'情绪氛围 · 沉静时光',style:'情绪氛围'},
+    {src:MOOD_BASE+'719.JPG',cap:'情绪氛围 · 氛围侧写',style:'情绪氛围'},
+    {src:MOOD_BASE+'727.JPG',cap:'情绪氛围 · 微妙情绪',style:'情绪氛围'},
+    {src:MOOD_BASE+'734.JPG',cap:'情绪氛围 · 暮色温柔',style:'情绪氛围'},
+  ];
+
+  /* ---- Render Gallery ---- */
+  var grid = document.getElementById('galleryGrid');
+  var currentFilter = 'all';
+
+  function renderGallery(filter){
+    grid.innerHTML = '';
+    var data = (filter === 'all') ? allPhotos : categoryPhotos.filter(function(item){return item.style === filter});
+
+    data.forEach(function(item){
+      var div = document.createElement('div');
+      div.className = 'gallery-item';
+      div.setAttribute('data-src', item.src);
+      div.setAttribute('data-caption', item.cap);
+      div.setAttribute('data-style', item.style);
+      div.innerHTML =
+        '<img src="'+item.src+'" alt="'+item.cap+'" loading="lazy">' +
+        '<div class="gallery-item-overlay">' +
+          '<span class="cap">'+item.cap+'</span>' +
+          '<span class="tag">'+item.style+'</span>' +
+        '</div>';
+      grid.appendChild(div);
+    });
+  }
+  renderGallery('all');
+
+  /* ---- Filter ---- */
+  document.getElementById('filterBar').addEventListener('click', function(e){
+    if(!e.target.classList.contains('filter-btn')) return;
+    this.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+    e.target.classList.add('active');
+    currentFilter = e.target.getAttribute('data-filter');
+    renderGallery(currentFilter);
+  });
+
+  /* ---- Lightbox ---- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var currentIndex = -1;
+  var visibleItems = [];
+
+  function getVisible(el){return Array.prototype.slice.call((el||grid).querySelectorAll('.gallery-item, .landscape-item'))}
+
+  function openLightbox(index, el){
+    visibleItems = getVisible(el);
+    currentIndex = index;
+    var item = visibleItems[index];
+    lightboxImg.src = item.getAttribute('data-src');
+    lightboxCaption.textContent = item.getAttribute('data-caption');
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){lightbox.classList.remove('active');document.body.style.overflow=''}
+  function prev(){if(currentIndex>0)openLightbox(currentIndex-1);else openLightbox(visibleItems.length-1)}
+  function next(){if(currentIndex<visibleItems.length-1)openLightbox(currentIndex+1);else openLightbox(0)}
+
+  /* Gallery lightbox */
+  grid.addEventListener('click', function(e){
+    var el = e.target.closest('.gallery-item');
+    if(!el) return;
+    visibleItems = getVisible(grid);
+    openLightbox(visibleItems.indexOf(el), grid);
+  });
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', prev);
+  document.getElementById('lightboxNext').addEventListener('click', next);
+  lightbox.addEventListener('click', function(e){if(e.target===lightbox)closeLightbox()});
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('active')) return;
+    if(e.key==='Escape')closeLightbox();
+    if(e.key==='ArrowLeft')prev();
+    if(e.key==='ArrowRight')next();
+  });
+
+  /* ---- Landscape Gallery ---- */
+  var LANDSCAPE_BASE = '风光/';
+  var landscapePhotos = [
+    /* 北京 - 军事博物馆 (12) */
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1564.JPG', city:'北京', cap:'展馆大厅', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1565.JPG', city:'北京', cap:'展馆大厅', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1573.JPG', city:'北京', cap:'装备陈列', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1577.JPG', city:'北京', cap:'展厅一角', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1578.JPG', city:'北京', cap:'历史瞬间', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1581.JPG', city:'北京', cap:'钢铁洪流', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1583.JPG', city:'北京', cap:'钢铁洪流', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1593.JPG', city:'北京', cap:'展厅光影', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1595.JPG', city:'北京', cap:'装备特写', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1597.JPG', city:'北京', cap:'岁月印记', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1610.JPG', city:'北京', cap:'展馆空间', loc:'北京·军事博物馆'},
+    {src:LANDSCAPE_BASE+'北京军事博物馆/20260211-_DSC1612.JPG', city:'北京', cap:'展馆空间', loc:'北京·军事博物馆'},
+    /* 北京 - 天坛 (7) */
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0814 2.jpg', city:'北京', cap:'祈年殿穹顶', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0814.JPG', city:'北京', cap:'祈年殿穹顶', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0818.JPG', city:'北京', cap:'古建飞檐', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0828.JPG', city:'北京', cap:'圜丘坛阶', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0830.JPG', city:'北京', cap:'古建飞檐', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0865.JPG', city:'北京', cap:'蓝瓦朱柱', loc:'北京·天坛'},
+    {src:LANDSCAPE_BASE+'北京天坛/20260207-_DSC0871.JPG', city:'北京', cap:'蓝瓦朱柱', loc:'北京·天坛'},
+    /* 北京 - 故宫 (9) */
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1236.JPG', city:'北京', cap:'宫墙斜阳', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1240.JPG', city:'北京', cap:'琉璃瓦光影', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1294.JPG', city:'北京', cap:'殿宇剪影', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1317.JPG', city:'北京', cap:'宫门深处', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1323.JPG', city:'北京', cap:'琉璃瓦光影', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1409.JPG', city:'北京', cap:'宫墙斜阳', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260210-_DSC1480.JPG', city:'北京', cap:'殿宇剪影', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260211-_DSC1623.JPG', city:'北京', cap:'皇家气象', loc:'北京·故宫'},
+    {src:LANDSCAPE_BASE+'北京故宫/20260211-_DSC1624.JPG', city:'北京', cap:'皇家气象', loc:'北京·故宫'},
+    /* 山东 - 济南五龙潭 (6) */
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/20260714-DSC05136.JPG', city:'济南', cap:'潭水倒影', loc:'济南·五龙潭'},
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/20260714-DSC05139.JPG', city:'济南', cap:'园林春色', loc:'济南·五龙潭'},
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/20260714-DSC05146.JPG', city:'济南', cap:'潭水倒影', loc:'济南·五龙潭'},
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/20260714-DSC05152.JPG', city:'济南', cap:'泉畔光影', loc:'济南·五龙潭'},
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/20260714-DSC05157.JPG', city:'济南', cap:'园林春色', loc:'济南·五龙潭'},
+    {src:LANDSCAPE_BASE+'山东济南五龙潭/DSC05106.JPG', city:'济南', cap:'泉畔光影', loc:'济南·五龙潭'},
+    /* 山东 - 济南明水古城 (6) */
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC04991.JPG', city:'济南', cap:'古城晨光', loc:'济南·明水古城'},
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC05040.JPG', city:'济南', cap:'水巷悠然', loc:'济南·明水古城'},
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC05068-已增强-降噪.JPG', city:'济南', cap:'古城晨光', loc:'济南·明水古城'},
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC05070-已增强-降噪.JPG', city:'济南', cap:'水巷悠然', loc:'济南·明水古城'},
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC05072-已增强-降噪 2.JPG', city:'济南', cap:'古镇剪影', loc:'济南·明水古城'},
+    {src:LANDSCAPE_BASE+'山东济南明水古城/20260712-DSC05072-已增强-降噪.JPG', city:'济南', cap:'古镇剪影', loc:'济南·明水古城'},
+    /* 山东 - 烟台开花石 (10) */
+    {src:LANDSCAPE_BASE+'山东烟台开花石/11c99af829e4bb0ca456487802688108.JPG', city:'烟台', cap:'礁石海浪', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/129662f7feb4f9fc9bebcef08c099376.JPG', city:'烟台', cap:'海天一色', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/20251031-_DSC5386.JPG', city:'烟台', cap:'礁石海浪', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/6e203381430ab2de7906a429a5a529a6.JPG', city:'烟台', cap:'海天一色', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/b9b44c7ebfa42351e3cde91538095f77.JPG', city:'烟台', cap:'落日归舟', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/df5a81135d7b7d0ca2026a8364835489.JPG', city:'烟台', cap:'落日归舟', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/e0643276dd50718177c9502c15a59465.JPG', city:'烟台', cap:'海岸暮色', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/fd1803cc1bc613df1cae3b49aff659b1.JPG', city:'烟台', cap:'海岸暮色', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/开花石.JPG', city:'烟台', cap:'礁石海浪', loc:'烟台·开花石'},
+    {src:LANDSCAPE_BASE+'山东烟台开花石/自留照.JPG', city:'烟台', cap:'海天之间', loc:'烟台·开花石'},
+    /* 山东 - 烟台文化路 (9) */
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5812.JPG', city:'烟台', cap:'老街烟火', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5813.JPG', city:'烟台', cap:'转角日常', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5816.JPG', city:'烟台', cap:'老街烟火', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5823.JPG', city:'烟台', cap:'街巷光影', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5825.JPG', city:'烟台', cap:'转角日常', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5838.JPG', city:'烟台', cap:'街巷光影', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5841.JPG', city:'烟台', cap:'城市肌理', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5843.JPG', city:'烟台', cap:'城市肌理', loc:'烟台·文化路'},
+    {src:LANDSCAPE_BASE+'山东烟台文化路/20251109-_DSC5846.JPG', city:'烟台', cap:'街巷光影', loc:'烟台·文化路'},
+    /* 山东 - 烟台芝罘岛 (7) */
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/1f80c106843e745a00547ea28419425d.JPG', city:'烟台', cap:'海岸线', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/3df8b0214a4021b7a5cdd8c88631993e.JPG', city:'烟台', cap:'落日归舟', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/DSC03587.JPG', city:'烟台', cap:'海岸线', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/DSC03588.JPG', city:'烟台', cap:'礁石与海', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/DSC03589.JPG', city:'烟台', cap:'礁石与海', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/DSC03603.JPG', city:'烟台', cap:'落日归舟', loc:'烟台·芝罘岛'},
+    {src:LANDSCAPE_BASE+'山东烟台芝罘岛/e54d77f4cf1c91a4ec866b8978c16259.PNG', city:'烟台', cap:'海岸暮色', loc:'烟台·芝罘岛'},
+    /* 山东 - 烟台黄海明珠 (9) */
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01484.JPG', city:'烟台', cap:'滨海暮色', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01496.JPG', city:'烟台', cap:'栈桥远眺', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01498.JPG', city:'烟台', cap:'滨海暮色', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01499.JPG', city:'烟台', cap:'海天之间', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01503.JPG', city:'烟台', cap:'落日熔金', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01504.jpg', city:'烟台', cap:'栈桥远眺', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01506.JPG', city:'烟台', cap:'落日熔金', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01509.JPG', city:'烟台', cap:'海天之间', loc:'烟台·黄海明珠'},
+    {src:LANDSCAPE_BASE+'山东烟台黄海明珠/DSC01510.JPG', city:'烟台', cap:'落日熔金', loc:'烟台·黄海明珠'},
+    /* 山西 - 太原天主教堂 (17) */
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9293-已增强-降噪.JPG', city:'太原', cap:'教堂穹顶', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9297-已增强-降噪.JPG', city:'太原', cap:'光影圣殿', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9299-已增强-降噪.JPG', city:'太原', cap:'光影圣殿', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9301.JPG', city:'太原', cap:'教堂穹顶', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9303-已增强-降噪.JPG', city:'太原', cap:'教堂穹顶', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9306-已增强-降噪.JPG', city:'太原', cap:'光影圣殿', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9308-已增强-降噪.JPG', city:'太原', cap:'窗棂光影', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9309-已增强-降噪.JPG', city:'太原', cap:'窗棂光影', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9311-已增强-降噪.JPG', city:'太原', cap:'窗棂光影', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9314-已增强-降噪.JPG', city:'太原', cap:'圣殿回廊', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9315-已增强-降噪.JPG', city:'太原', cap:'圣殿回廊', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9318-已增强-降噪.JPG', city:'太原', cap:'圣殿回廊', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9322-已增强-降噪.JPG', city:'太原', cap:'建筑结构', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9329-已增强-降噪.JPG', city:'太原', cap:'建筑结构', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9332-已增强-降噪.JPG', city:'太原', cap:'建筑结构', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9338-已增强-降噪.JPG', city:'太原', cap:'光影圣殿', loc:'太原·天主教堂'},
+    {src:LANDSCAPE_BASE+'山西太原天主教堂/20260121-_DSC9352-已增强-降噪.JPG', city:'太原', cap:'教堂穹顶', loc:'太原·天主教堂'},
+    /* 山西 - 晋中双龙寺 (9) */
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8985.JPG', city:'晋中', cap:'古刹飞檐', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8986.JPG', city:'晋中', cap:'禅院静谧', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8987.JPG', city:'晋中', cap:'古刹飞檐', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8988.JPG', city:'晋中', cap:'禅院静谧', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8989.JPG', city:'晋中', cap:'古建光影', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8990.JPG', city:'晋中', cap:'古建光影', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8991.JPG', city:'晋中', cap:'古刹飞檐', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8992.JPG', city:'晋中', cap:'禅院静谧', loc:'晋中·双龙寺'},
+    {src:LANDSCAPE_BASE+'山西晋中双龙寺/IMG_8993.JPG', city:'晋中', cap:'古建光影', loc:'晋中·双龙寺'},
+  ];
+
+  var landscapeGrid = document.getElementById('landscapeGrid');
+  var landscapeCurrentCity = 'all';
+
+  function renderLandscape(city){
+    landscapeGrid.innerHTML = '';
+    var data = (city === 'all') ? landscapePhotos : landscapePhotos.filter(function(item){return item.city === city});
+
+    data.forEach(function(item, i){
+      var div = document.createElement('div');
+      div.className = 'landscape-item';
+      div.setAttribute('data-src', item.src);
+      div.setAttribute('data-caption', item.cap + '｜' + item.loc);
+      div.innerHTML =
+        '<div class="landscape-item-img">' +
+          '<img src="'+item.src+'" alt="'+item.cap+'" loading="lazy">' +
+        '</div>' +
+        '<div class="landscape-caption">' +
+          item.cap + '<br><span class="loc">'+item.loc+'</span>' +
+        '</div>';
+      landscapeGrid.appendChild(div);
+    });
+  }
+  renderLandscape('all');
+
+  /* Landscape filter */
+  document.getElementById('landscapeFilterBar').addEventListener('click', function(e){
+    if(!e.target.classList.contains('landscape-filter-btn')) return;
+    this.querySelectorAll('.landscape-filter-btn').forEach(function(b){b.classList.remove('active')});
+    e.target.classList.add('active');
+    landscapeCurrentCity = e.target.getAttribute('data-city');
+    renderLandscape(landscapeCurrentCity);
+  });
+
+  /* Landscape lightbox */
+  landscapeGrid.addEventListener('click', function(e){
+    var el = e.target.closest('.landscape-item');
+    if(!el) return;
+    visibleItems = getVisible(landscapeGrid);
+    openLightbox(visibleItems.indexOf(el), landscapeGrid);
+  });
+
+  /* ---- Nav Scroll ---- */
+  window.addEventListener('scroll', function(){
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ---- Mobile Nav ---- */
+  var toggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    toggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  navLinks.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      toggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  /* ---- FAQ Accordion ---- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      var wasOpen = this.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open')});
+      if(!wasOpen) this.classList.add('open');
+    });
+  });
+
+  /* ---- Smooth scroll ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var target = document.querySelector(this.getAttribute('href'));
+      if(!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({top:top, behavior:'smooth'});
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
